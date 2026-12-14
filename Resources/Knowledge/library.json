@@ -1,0 +1,93 @@
+[
+  {
+    "tag": "酸碱",
+    "keywords": "pH 强酸 强碱 氢离子 HCl 电离",
+    "text": "pH 定义为氢离子活度的负常用对数。稀溶液中用浓度近似活度时，应说明适用条件。",
+    "title": "OpenStax · Chemistry 2e §14.2",
+    "link": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh"
+  },
+  {
+    "tag": "溶液",
+    "keywords": "饱和 浓度 稀释 体积 摩尔",
+    "text": "物质的量浓度是已溶溶质的物质的量除以溶液体积。单纯稀释时溶质的物质的量不变。",
+    "title": "OpenStax · Chemistry 2e §3.3",
+    "link": "https://openstax.org/books/chemistry-2e/pages/3-3-molarity"
+  },
+  {
+    "tag": "分子",
+    "keywords": "键角 成键 电子对 构型",
+    "text": "VSEPR 根据中心原子周围电子域的排斥估计几何构型。孤电子对影响键角。",
+    "title": "OpenStax · Chemistry 2e §7.6",
+    "link": "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity"
+  },
+  {
+    "tag": "原子",
+    "keywords": "质子 电子 同位素 中子 原子序数",
+    "text": "质子数决定元素。质子数相同、中子数不同的核素互为同位素。",
+    "title": "OpenStax · Chemistry 2e §2.3",
+    "link": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+  },
+  {
+    "tag": "配平",
+    "keywords": "化学方程式 守恒 计量 反应",
+    "text": "通过改变计量系数使反应前后各元素原子数相等，不改变物质的化学式。离子方程式还需电荷守恒。",
+    "title": "OpenStax · Chemistry 2e §4.1",
+    "link": "https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations"
+  },
+  {
+    "tag": "气体",
+    "keywords": "理想气体 压强 温度 体积",
+    "text": "理想气体 pV=nRT。物质的量和体积固定时，压强与热力学温度成正比。",
+    "title": "OpenStax · Chemistry 2e §9.2",
+    "link": "https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"
+  },
+  {
+    "tag": "电阻",
+    "keywords": "电流 欧姆 电压 串联 并联",
+    "text": "在温度等物理条件不变时，欧姆元件满足 U=IR。非线性器件不具有恒定电阻。",
+    "title": "OpenStax · University Physics Volume 2 §9.4",
+    "link": "https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law"
+  },
+  {
+    "tag": "电容",
+    "keywords": "极板 电势差 电荷",
+    "text": "电容 C=Q/ΔV。忽略边缘效应时，真空平行板电容器 C=ε₀A/d。",
+    "title": "OpenStax · University Physics Volume 2 §8.1",
+    "link": "https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance"
+  },
+  {
+    "tag": "折射",
+    "keywords": "光学 全反射 介质 法线",
+    "text": "斯涅尔定律 n₁sinθ₁=n₂sinθ₂，角度以法线为基准。从高折射率介质射向低折射率介质才可能全反射。",
+    "title": "OpenStax · University Physics Volume 3 §1.3",
+    "link": "https://openstax.org/books/university-physics-volume-3/pages/1-3-refraction"
+  },
+  {
+    "tag": "单摆",
+    "keywords": "周期 重力 摆长 振幅",
+    "text": "小角度、无阻尼、质点单摆近似满足 T=2π√(L/g)。大振幅周期依赖初始角度。",
+    "title": "OpenStax · University Physics Volume 1 §15.4",
+    "link": "https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums"
+  },
+  {
+    "tag": "波长",
+    "keywords": "频率 振动 波速 张力",
+    "text": "周期行波的波速等于波长与频率的乘积。固定介质且色散可忽略时，提高频率会减小波长。",
+    "title": "OpenStax · University Physics Volume 1 §16.1",
+    "link": "https://openstax.org/books/university-physics-volume-1/pages/16-1-traveling-waves"
+  },
+  {
+    "tag": "能量",
+    "keywords": "动能 势能 摩擦 守恒",
+    "text": "只有保守力做功时机械能守恒。存在摩擦时应考虑机械能向内能的转化。",
+    "title": "OpenStax · University Physics Volume 1 §8.3",
+    "link": "https://openstax.org/books/university-physics-volume-1/pages/8-3-conservation-of-energy"
+  },
+  {
+    "tag": "合力",
+    "keywords": "加速度 牛顿 惯性 质量",
+    "text": "在惯性系中，恒定质量物体的加速度等于合外力除以质量，方向与合力一致。",
+    "title": "OpenStax · University Physics Volume 1 §5.3",
+    "link": "https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law"
+  }
+]

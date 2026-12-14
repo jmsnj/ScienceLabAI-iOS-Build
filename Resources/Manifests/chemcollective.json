@@ -1,0 +1,20 @@
+{
+  "id": "chemcollective",
+  "name": "虚拟化学实验室",
+  "category": "化学",
+  "summary": "在虚拟试剂库中选取溶液，进行混合与滴定。",
+  "limits": "仅涵盖内置反应，不能代替真实安全评估。",
+  "tag": "溶液",
+  "provider": "ChemCollective",
+  "version": "在线版",
+  "license": "CC BY-NC-ND · 原站运行",
+  "url": "https://chemcollective.org/chem/jsvlab/vlab.html",
+  "source": "https://chemcollective.org/chem/jsvlab/vlab.html",
+  "locale": "en",
+  "bundled": false,
+  "order": 16,
+  "runtime": "html5",
+  "offline": false,
+  "adapter": "visual",
+  "screenshot": true
+}

@@ -1,0 +1,27 @@
+{
+  "id": "circuit-construction-kit-dc",
+  "name": "直流电路",
+  "category": "电学",
+  "summary": "连接电池、灯泡与开关，比较串并联电路。",
+  "limits": "集总电路近似，元件参数由模型设定。",
+  "tag": "电阻",
+  "provider": "PhET",
+  "version": "1.5.4",
+  "license": "CC BY-NC 4.0",
+  "url": "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/1.5.4/circuit-construction-kit-dc_zh_CN.html",
+  "latest": "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_zh_CN.html",
+  "source": "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc",
+  "locale": "zh_CN",
+  "sha256": "3a0838abb0688720d3b5611ff9cfdb047549053d92d8a71d31fcb14fd73866c4",
+  "bundled": false,
+  "adapter": "pdom",
+  "order": 7,
+  "runtime": "html5",
+  "offline": true,
+  "screenshot": true,
+  "previous": {
+    "version": "1.5.3",
+    "url": "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/1.5.3/circuit-construction-kit-dc_zh_CN.html",
+    "sha256": "462735db3ece558593a5d325ed234c0a95a502fe6a9a60d86384861d6645313e"
+  }
+}

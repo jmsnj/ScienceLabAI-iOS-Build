@@ -1,0 +1,27 @@
+{
+  "id": "capacitor-lab-basics",
+  "name": "电容器基础",
+  "category": "电学",
+  "summary": "比较极板面积和间距对电容的影响。",
+  "limits": "理想平行板近似忽略边缘效应。",
+  "tag": "电容",
+  "provider": "PhET",
+  "version": "1.6.41",
+  "license": "CC BY-NC 4.0",
+  "url": "https://phet.colorado.edu/sims/html/capacitor-lab-basics/1.6.41/capacitor-lab-basics_zh_CN.html",
+  "latest": "https://phet.colorado.edu/sims/html/capacitor-lab-basics/latest/capacitor-lab-basics_zh_CN.html",
+  "source": "https://phet.colorado.edu/en/simulations/capacitor-lab-basics",
+  "locale": "zh_CN",
+  "sha256": "2212873ca6d319d9b23403d1b9198cf19a6f27804054cc19d5bc7f9f1137f802",
+  "bundled": false,
+  "adapter": "pdom",
+  "order": 14,
+  "runtime": "html5",
+  "offline": true,
+  "screenshot": true,
+  "previous": {
+    "version": "1.6.40",
+    "url": "https://phet.colorado.edu/sims/html/capacitor-lab-basics/1.6.40/capacitor-lab-basics_zh_CN.html",
+    "sha256": "9e1c4d273986319ef9be9effa6cecef43078849ebf03da1d099c184faf73fd95"
+  }
+}

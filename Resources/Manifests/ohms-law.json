@@ -1,0 +1,27 @@
+{
+  "id": "ohms-law",
+  "name": "欧姆定律",
+  "category": "电学",
+  "summary": "固定电阻并改变电压，观察电流的变化。",
+  "limits": "理想欧姆元件，忽略温升。",
+  "tag": "电阻",
+  "provider": "PhET",
+  "version": "1.4.33",
+  "license": "CC BY-NC 4.0",
+  "url": "https://phet.colorado.edu/sims/html/ohms-law/1.4.33/ohms-law_zh_CN.html",
+  "latest": "https://phet.colorado.edu/sims/html/ohms-law/latest/ohms-law_zh_CN.html",
+  "source": "https://phet.colorado.edu/en/simulations/ohms-law",
+  "locale": "zh_CN",
+  "sha256": "0e56b88b9827baa02105d3faa233685a77e33ccc1139ec13c98ef98ba493fa1b",
+  "bundled": true,
+  "adapter": "pdom",
+  "order": 1,
+  "runtime": "html5",
+  "offline": true,
+  "screenshot": true,
+  "previous": {
+    "version": "1.4.32",
+    "url": "https://phet.colorado.edu/sims/html/ohms-law/1.4.32/ohms-law_zh_CN.html",
+    "sha256": "f5b68c9c9b9b8bf72b8edf4bf1ca8d29e19c43ead21985fab87d938b535d6253"
+  }
+}

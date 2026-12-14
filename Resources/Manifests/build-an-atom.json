@@ -1,0 +1,27 @@
+{
+  "id": "build-an-atom",
+  "name": "搭建原子",
+  "category": "化学",
+  "summary": "增减质子、中子和电子，识别元素、同位素与离子。",
+  "limits": "示意性电子排布，不描述真实电子轨道。",
+  "tag": "原子",
+  "provider": "PhET",
+  "version": "1.9.5",
+  "license": "CC BY-NC 4.0",
+  "url": "https://phet.colorado.edu/sims/html/build-an-atom/1.9.5/build-an-atom_zh_CN.html",
+  "latest": "https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_zh_CN.html",
+  "source": "https://phet.colorado.edu/en/simulations/build-an-atom",
+  "locale": "zh_CN",
+  "sha256": "0cf7ecc2d7786d9ad7ab926824093c1bd3cef023c3f8f2c96759ca41a485d266",
+  "bundled": false,
+  "adapter": "pdom",
+  "order": 15,
+  "runtime": "html5",
+  "offline": true,
+  "screenshot": true,
+  "previous": {
+    "version": "1.9.4",
+    "url": "https://phet.colorado.edu/sims/html/build-an-atom/1.9.4/build-an-atom_zh_CN.html",
+    "sha256": "1d2ffcbc627fb2db7f239ec11ef15045a00ab98415b4149d9347af0fc60750b9"
+  }
+}

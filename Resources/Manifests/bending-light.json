@@ -1,0 +1,27 @@
+{
+  "id": "bending-light",
+  "name": "光的折射",
+  "category": "光学",
+  "summary": "改变入射角，比较空气与水中的光路。",
+  "limits": "几何光学近似，角度相对法线测量。",
+  "tag": "折射",
+  "provider": "PhET",
+  "version": "1.2.7",
+  "license": "CC BY-NC 4.0",
+  "url": "https://phet.colorado.edu/sims/html/bending-light/1.2.7/bending-light_zh_CN.html",
+  "latest": "https://phet.colorado.edu/sims/html/bending-light/latest/bending-light_zh_CN.html",
+  "source": "https://phet.colorado.edu/en/simulations/bending-light",
+  "locale": "zh_CN",
+  "sha256": "57d3184f4b7857ec5cb8ac3747ad507e9013df5fd65c5c73bd390d809ea34a39",
+  "bundled": true,
+  "adapter": "pdom",
+  "order": 2,
+  "runtime": "html5",
+  "offline": true,
+  "screenshot": true,
+  "previous": {
+    "version": "1.2.6",
+    "url": "https://phet.colorado.edu/sims/html/bending-light/1.2.6/bending-light_zh_CN.html",
+    "sha256": "af1d992a5afc6eb0683dfefc66048a97ad00682b4a277c79d78f8ebbf6b60fdd"
+  }
+}

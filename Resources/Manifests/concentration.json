@@ -1,0 +1,27 @@
+{
+  "id": "concentration",
+  "name": "溶液浓度",
+  "category": "化学",
+  "summary": "加入溶质或蒸发水分，观察颜色与读数。",
+  "limits": "颜色不是未经标定的定量仪器。",
+  "tag": "溶液",
+  "provider": "PhET",
+  "version": "1.8.8",
+  "license": "CC BY-NC 4.0",
+  "url": "https://phet.colorado.edu/sims/html/concentration/1.8.8/concentration_zh_CN.html",
+  "latest": "https://phet.colorado.edu/sims/html/concentration/latest/concentration_zh_CN.html",
+  "source": "https://phet.colorado.edu/en/simulations/concentration",
+  "locale": "zh_CN",
+  "sha256": "6d6c986390019ea02c7836738680207f06ae978ce00ca37ae7d4320afc7c0987",
+  "bundled": false,
+  "adapter": "pdom",
+  "order": 13,
+  "runtime": "html5",
+  "offline": true,
+  "screenshot": true,
+  "previous": {
+    "version": "1.8.7",
+    "url": "https://phet.colorado.edu/sims/html/concentration/1.8.7/concentration_zh_CN.html",
+    "sha256": "b0e462030570fb446559958aa69efee97ee46e14e639ed5bd4ea365cb9225180"
+  }
+}

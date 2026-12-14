@@ -1,0 +1,27 @@
+{
+  "id": "gas-properties",
+  "name": "气体性质",
+  "category": "热学",
+  "summary": "在定容条件下比较温度与压强。",
+  "limits": "粒子碰撞模型，真实气体在高压低温下会偏离。",
+  "tag": "气体",
+  "provider": "PhET",
+  "version": "1.1.12",
+  "license": "CC BY-NC 4.0",
+  "url": "https://phet.colorado.edu/sims/html/gas-properties/1.1.12/gas-properties_zh_CN.html",
+  "latest": "https://phet.colorado.edu/sims/html/gas-properties/latest/gas-properties_zh_CN.html",
+  "source": "https://phet.colorado.edu/en/simulations/gas-properties",
+  "locale": "zh_CN",
+  "sha256": "1a136b71a76643c22199dee05ee3b86eeb46250740a1cdd2dc4566a5f2179a28",
+  "bundled": false,
+  "adapter": "pdom",
+  "order": 5,
+  "runtime": "html5",
+  "offline": true,
+  "screenshot": true,
+  "previous": {
+    "version": "1.1.11",
+    "url": "https://phet.colorado.edu/sims/html/gas-properties/1.1.11/gas-properties_zh_CN.html",
+    "sha256": "7ef85ae79e3365c024421a1b25e7ce4fb0853419a4eaafee9ea72395960920a1"
+  }
+}

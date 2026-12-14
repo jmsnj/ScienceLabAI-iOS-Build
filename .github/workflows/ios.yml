@@ -1,0 +1,56 @@
+name: Build ScienceLab AI
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    name: iOS 16.0 · Simulator and device
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check Xcode and build both targets
+        run: |
+          xcodebuild -version
+          bash Scripts/verify-mac.sh "$RUNNER_TEMP/DerivedData"
+      - name: Package verified products
+        shell: bash
+        run: |
+          set -euo pipefail
+          products="$RUNNER_TEMP/DerivedData/Build/Products"
+          mkdir -p dist "$RUNNER_TEMP/stage/Payload"
+          ditto "$products/Release-iphoneos/ScienceLabAI.app" "$RUNNER_TEMP/stage/Payload/ScienceLabAI.app"
+          ditto -c -k --keepParent "$RUNNER_TEMP/stage/Payload" dist/ScienceLabAI-unsigned.ipa
+          ditto -c -k --keepParent "$products/Debug-iphonesimulator/ScienceLabAI.app" dist/ScienceLabAI-simulator.zip
+          cd dist
+          unzip -tq ScienceLabAI-unsigned.ipa
+          unzip -tq ScienceLabAI-simulator.zip
+          shasum -a 256 ScienceLabAI-* > SHA256SUMS
+          {
+            echo "### ScienceLab AI · iOS 16.0"
+            echo "Commit $GITHUB_SHA"
+            echo "Device IPA requires signing. The simulator build is packaged separately."
+            echo '~~~'
+            cat SHA256SUMS
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload IPA, simulator and checksums
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ScienceLabAI-iOS16-${{ github.run_number }}
+          path: dist/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30

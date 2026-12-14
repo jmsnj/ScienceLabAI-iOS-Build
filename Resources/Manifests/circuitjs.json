@@ -1,0 +1,20 @@
+{
+  "id": "circuitjs",
+  "name": "自由电路",
+  "category": "电学",
+  "summary": "绘制电路，观察节点电压与示波器。",
+  "limits": "集总元件模型。电路导出文本描述拓扑和配置，不等同于实时读数。",
+  "tag": "电阻",
+  "provider": "CircuitJS1",
+  "version": "在线版",
+  "license": "GPL-2.0-or-later · 原站运行",
+  "url": "https://www.falstad.com/circuit/circuitjs.html",
+  "source": "https://www.falstad.com/circuit/circuitjs.html",
+  "locale": "en",
+  "bundled": false,
+  "order": 17,
+  "runtime": "html5",
+  "offline": false,
+  "adapter": "circuit",
+  "screenshot": true
+}

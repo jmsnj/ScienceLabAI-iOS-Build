@@ -1,0 +1,27 @@
+{
+  "id": "pendulum-lab",
+  "name": "单摆实验",
+  "category": "力学",
+  "summary": "比较摆长、质量和振幅对周期的影响。",
+  "limits": "小角度周期公式不适用于大振幅。",
+  "tag": "单摆",
+  "provider": "PhET",
+  "version": "1.0.37",
+  "license": "CC BY-NC 4.0",
+  "url": "https://phet.colorado.edu/sims/html/pendulum-lab/1.0.37/pendulum-lab_zh_CN.html",
+  "latest": "https://phet.colorado.edu/sims/html/pendulum-lab/latest/pendulum-lab_zh_CN.html",
+  "source": "https://phet.colorado.edu/en/simulations/pendulum-lab",
+  "locale": "zh_CN",
+  "sha256": "e0a285b72885729d85c1d9d1b0e7e2492794a8a7b232eb9a66fe64e631df7538",
+  "bundled": false,
+  "adapter": "pdom",
+  "order": 3,
+  "runtime": "html5",
+  "offline": true,
+  "screenshot": true,
+  "previous": {
+    "version": "1.0.36",
+    "url": "https://phet.colorado.edu/sims/html/pendulum-lab/1.0.36/pendulum-lab_zh_CN.html",
+    "sha256": "2a7575e7c64007160aad13b28629987b68d6649479d9bb745e54a1c7eed2d0a2"
+  }
+}

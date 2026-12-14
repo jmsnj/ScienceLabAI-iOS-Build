@@ -1,0 +1,27 @@
+{
+  "id": "molarity",
+  "name": "摩尔浓度",
+  "category": "化学",
+  "summary": "改变溶质的量和溶液体积，寻找饱和点。",
+  "limits": "浓度只计入实际溶解的溶质。",
+  "tag": "溶液",
+  "provider": "PhET",
+  "version": "1.5.26",
+  "license": "CC BY-NC 4.0",
+  "url": "https://phet.colorado.edu/sims/html/molarity/1.5.26/molarity_zh_CN.html",
+  "latest": "https://phet.colorado.edu/sims/html/molarity/latest/molarity_zh_CN.html",
+  "source": "https://phet.colorado.edu/en/simulations/molarity",
+  "locale": "zh_CN",
+  "sha256": "4eb7ef7fbdcfb0a74836d86017d71a960597ed3571f24fc16f8fd686dff98963",
+  "bundled": false,
+  "adapter": "pdom",
+  "order": 6,
+  "runtime": "html5",
+  "offline": true,
+  "screenshot": true,
+  "previous": {
+    "version": "1.5.25",
+    "url": "https://phet.colorado.edu/sims/html/molarity/1.5.25/molarity_zh_CN.html",
+    "sha256": "070911f768132c26191f571a0224be1b1054de75289c9046f1b173a5dc396328"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "myphysicslab",
+  "name": "受迫单摆",
+  "category": "力学",
+  "summary": "改变驱动力、阻尼与初始角度，观察相图。",
+  "limits": "非线性动力学模型，数值误差随积分方法与步长变化。",
+  "tag": "单摆",
+  "provider": "myPhysicsLab",
+  "version": "在线版",
+  "license": "Apache-2.0 · 原站运行",
+  "url": "https://www.myphysicslab.com/pendulum/pendulum-en.html",
+  "source": "https://www.myphysicslab.com/pendulum/pendulum-en.html",
+  "locale": "en",
+  "bundled": false,
+  "order": 19,
+  "runtime": "html5",
+  "offline": false,
+  "adapter": "pendulum",
+  "screenshot": true
+}

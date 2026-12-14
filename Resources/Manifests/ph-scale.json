@@ -1,0 +1,27 @@
+{
+  "id": "ph-scale",
+  "name": "pH 标度",
+  "category": "化学",
+  "summary": "给不同溶液加水，比较稀释前后的 pH。",
+  "limits": "教学模型中的预设液体，不能用于食品或医疗判断。",
+  "tag": "酸碱",
+  "provider": "PhET",
+  "version": "1.7.8",
+  "license": "CC BY-NC 4.0",
+  "url": "https://phet.colorado.edu/sims/html/ph-scale/1.7.8/ph-scale_zh_CN.html",
+  "latest": "https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_zh_CN.html",
+  "source": "https://phet.colorado.edu/en/simulations/ph-scale",
+  "locale": "zh_CN",
+  "sha256": "0064dd5158f91c2565657103f5ac9bbde9bf2c6f66a2ca5286c1bf2e3aad37ed",
+  "bundled": false,
+  "adapter": "pdom",
+  "order": 4,
+  "runtime": "html5",
+  "offline": true,
+  "screenshot": true,
+  "previous": {
+    "version": "1.7.7",
+    "url": "https://phet.colorado.edu/sims/html/ph-scale/1.7.7/ph-scale_zh_CN.html",
+    "sha256": "a99e3c5bbabd9a5e765f2a02fd3f3e0b6487b078cae17f330f2ff074c813c3c1"
+  }
+}

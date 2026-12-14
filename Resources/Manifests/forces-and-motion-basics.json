@@ -1,0 +1,27 @@
+{
+  "id": "forces-and-motion-basics",
+  "name": "力与运动",
+  "category": "力学",
+  "summary": "比较不同质量小车在相同合力下的加速度。",
+  "limits": "经典力学，需考虑所有外力。",
+  "tag": "合力",
+  "provider": "PhET",
+  "version": "2.6.7",
+  "license": "CC BY-NC 4.0",
+  "url": "https://phet.colorado.edu/sims/html/forces-and-motion-basics/2.6.7/forces-and-motion-basics_zh_CN.html",
+  "latest": "https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_zh_CN.html",
+  "source": "https://phet.colorado.edu/en/simulations/forces-and-motion-basics",
+  "locale": "zh_CN",
+  "sha256": "9ebb4b7521c73d711e1cca7c7a7e98bbe8b6c2fb7d0ed32021403530957172c6",
+  "bundled": false,
+  "adapter": "pdom",
+  "order": 11,
+  "runtime": "html5",
+  "offline": true,
+  "screenshot": true,
+  "previous": {
+    "version": "2.6.6",
+    "url": "https://phet.colorado.edu/sims/html/forces-and-motion-basics/2.6.6/forces-and-motion-basics_zh_CN.html",
+    "sha256": "1b2fce854fd91d38422bb2c24bc8d15828fed98befd27ee4c47bab9c95360283"
+  }
+}

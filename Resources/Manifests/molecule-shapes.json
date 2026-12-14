@@ -1,0 +1,27 @@
+{
+  "id": "molecule-shapes",
+  "name": "分子形状",
+  "category": "化学",
+  "summary": "改变成键电子域和孤电子对，观察键角。",
+  "limits": "VSEPR 定性预测，不给出精确量子结构。",
+  "tag": "分子",
+  "provider": "PhET",
+  "version": "1.6.21",
+  "license": "CC BY-NC 4.0",
+  "url": "https://phet.colorado.edu/sims/html/molecule-shapes/1.6.21/molecule-shapes_zh_CN.html",
+  "latest": "https://phet.colorado.edu/sims/html/molecule-shapes/latest/molecule-shapes_zh_CN.html",
+  "source": "https://phet.colorado.edu/en/simulations/molecule-shapes",
+  "locale": "zh_CN",
+  "sha256": "a5315fd4934d53928bf00144d01a5968dd9723bcb6c98dee2a5c94634d4bfd1e",
+  "bundled": false,
+  "adapter": "pdom",
+  "order": 12,
+  "runtime": "html5",
+  "offline": true,
+  "screenshot": true,
+  "previous": {
+    "version": "1.6.20",
+    "url": "https://phet.colorado.edu/sims/html/molecule-shapes/1.6.20/molecule-shapes_zh_CN.html",
+    "sha256": "239f261980e1cfc4f8e4f907cee3ef665482961306721c0ee4e9702b41418464"
+  }
+}

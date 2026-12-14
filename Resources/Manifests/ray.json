@@ -1,0 +1,20 @@
+{
+  "id": "ray",
+  "name": "自由光学",
+  "category": "光学",
+  "summary": "布置光源、透镜和反射镜，追踪光路。",
+  "limits": "二维几何光学，不处理一般电磁波问题。",
+  "tag": "折射",
+  "provider": "Ray Optics",
+  "version": "在线版",
+  "license": "Apache-2.0 · 原站运行",
+  "url": "https://phydemo.app/ray-optics/simulator/",
+  "source": "https://phydemo.app/ray-optics/simulator/",
+  "locale": "en",
+  "bundled": false,
+  "order": 18,
+  "runtime": "html5",
+  "offline": false,
+  "adapter": "ray",
+  "screenshot": true
+}

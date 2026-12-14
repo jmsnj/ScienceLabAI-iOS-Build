@@ -1,0 +1,27 @@
+{
+  "id": "balancing-chemical-equations",
+  "name": "配平化学方程式",
+  "category": "化学",
+  "summary": "调整计量系数，检查两侧各元素的原子数。",
+  "limits": "配平只说明守恒，不能证明反应可行。",
+  "tag": "配平",
+  "provider": "PhET",
+  "version": "2.1.4",
+  "license": "CC BY-NC 4.0",
+  "url": "https://phet.colorado.edu/sims/html/balancing-chemical-equations/2.1.4/balancing-chemical-equations_zh_CN.html",
+  "latest": "https://phet.colorado.edu/sims/html/balancing-chemical-equations/latest/balancing-chemical-equations_zh_CN.html",
+  "source": "https://phet.colorado.edu/en/simulations/balancing-chemical-equations",
+  "locale": "zh_CN",
+  "sha256": "5d9f74cd23ff4552a7e045fc6be9ed78b962366ecb5607fef87934b835192482",
+  "bundled": false,
+  "adapter": "pdom",
+  "order": 9,
+  "runtime": "html5",
+  "offline": true,
+  "screenshot": true,
+  "previous": {
+    "version": "2.1.3",
+    "url": "https://phet.colorado.edu/sims/html/balancing-chemical-equations/2.1.3/balancing-chemical-equations_zh_CN.html",
+    "sha256": "66254a1d7588146b163b1bf58bc3cff7484e6ce9fbabcdb11bef90ca3745bc47"
+  }
+}

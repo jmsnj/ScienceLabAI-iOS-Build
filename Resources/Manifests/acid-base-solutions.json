@@ -1,0 +1,27 @@
+{
+  "id": "acid-base-solutions",
+  "name": "酸碱溶液",
+  "category": "化学",
+  "summary": "改变酸的强度与浓度，比较 pH 和导电性。",
+  "limits": "教学水溶液模型，不能直接推断真实溶液活度。",
+  "tag": "酸碱",
+  "provider": "PhET",
+  "version": "1.3.17",
+  "license": "CC BY-NC 4.0",
+  "url": "https://phet.colorado.edu/sims/html/acid-base-solutions/1.3.17/acid-base-solutions_zh_CN.html",
+  "latest": "https://phet.colorado.edu/sims/html/acid-base-solutions/latest/acid-base-solutions_zh_CN.html",
+  "source": "https://phet.colorado.edu/en/simulations/acid-base-solutions",
+  "locale": "zh_CN",
+  "sha256": "0bf88c06603e4b1e2fec15e214240bb4bfa298e501d5ad6442428a759122859f",
+  "bundled": true,
+  "adapter": "pdom",
+  "order": 0,
+  "runtime": "html5",
+  "offline": true,
+  "screenshot": true,
+  "previous": {
+    "version": "1.3.16",
+    "url": "https://phet.colorado.edu/sims/html/acid-base-solutions/1.3.16/acid-base-solutions_zh_CN.html",
+    "sha256": "2639ee5e3a08cbee41beb1274140e76a4f07951f78445e06b11232251cc0951c"
+  }
+}

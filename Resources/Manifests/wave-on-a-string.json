@@ -1,0 +1,27 @@
+{
+  "id": "wave-on-a-string",
+  "name": "绳波",
+  "category": "波动",
+  "summary": "固定张力并改变频率，测量相邻波峰的距离。",
+  "limits": "理想绳的线性波速关系适用于小振幅。",
+  "tag": "波长",
+  "provider": "PhET",
+  "version": "1.2.6",
+  "license": "CC BY-NC 4.0",
+  "url": "https://phet.colorado.edu/sims/html/wave-on-a-string/1.2.6/wave-on-a-string_zh_CN.html",
+  "latest": "https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_zh_CN.html",
+  "source": "https://phet.colorado.edu/en/simulations/wave-on-a-string",
+  "locale": "zh_CN",
+  "sha256": "283002adfa9bb373d61cf4db703bec3fd7577eabe4bcbea9e96ce4e1d7dfcc66",
+  "bundled": false,
+  "adapter": "pdom",
+  "order": 8,
+  "runtime": "html5",
+  "offline": true,
+  "screenshot": true,
+  "previous": {
+    "version": "1.2.5",
+    "url": "https://phet.colorado.edu/sims/html/wave-on-a-string/1.2.5/wave-on-a-string_zh_CN.html",
+    "sha256": "58ff24fcb4ce64c8a0c24caf1f84b5270043c167117e3db67659011d1e46fc50"
+  }
+}

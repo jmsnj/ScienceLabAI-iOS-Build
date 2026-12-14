@@ -1,0 +1,27 @@
+{
+  "id": "energy-skate-park",
+  "name": "能量滑板场",
+  "category": "力学",
+  "summary": "改变高度和摩擦力，追踪动能与势能的转化。",
+  "limits": "重力场均匀，有摩擦时需计入热能。",
+  "tag": "能量",
+  "provider": "PhET",
+  "version": "1.6.2",
+  "license": "CC BY-NC 4.0",
+  "url": "https://phet.colorado.edu/sims/html/energy-skate-park/1.6.2/energy-skate-park_zh_CN.html",
+  "latest": "https://phet.colorado.edu/sims/html/energy-skate-park/latest/energy-skate-park_zh_CN.html",
+  "source": "https://phet.colorado.edu/en/simulations/energy-skate-park",
+  "locale": "zh_CN",
+  "sha256": "226fc1bdc3859a68c7017adacb4aaaf57379c7d6c915444fc0ad8d6946b0329a",
+  "bundled": false,
+  "adapter": "pdom",
+  "order": 10,
+  "runtime": "html5",
+  "offline": true,
+  "screenshot": true,
+  "previous": {
+    "version": "1.6.1",
+    "url": "https://phet.colorado.edu/sims/html/energy-skate-park/1.6.1/energy-skate-park_zh_CN.html",
+    "sha256": "c83b7990cc7f29b523fdf1d3407fcac7dde5c4f6ae17f0b2d8a8612f96118c26"
+  }
+}
