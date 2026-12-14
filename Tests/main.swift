@@ -4,10 +4,10 @@ func load<T: Decodable>(_ path: String) throws -> T {
     try JSONDecoder().decode(T.self, from: Data(contentsOf: URL(fileURLWithPath: path)))
 }
 
-let refs: [Reference] = try load("Resources/Knowledge/library.json")
+let refs: [Reference] = try load("LabContent/Knowledge/library.json")
 let db = try Database(path: ":memory:", references: refs)
-let names = try FileManager.default.contentsOfDirectory(atPath: "Resources/Manifests").filter { $0.hasSuffix(".json") }
-let catalog: [Experiment] = try names.map { try load("Resources/Manifests/" + $0) }
+let names = try FileManager.default.contentsOfDirectory(atPath: "LabContent/Manifests").filter { $0.hasSuffix(".json") }
+let catalog: [Experiment] = try names.map { try load("LabContent/Manifests/" + $0) }
 precondition(catalog.count == 20 && Set(catalog.map(\.id)).count == catalog.count)
 precondition(catalog.filter(\.bundled).count == 3)
 for lab in catalog {

@@ -13,8 +13,8 @@ xcodebuild -quiet -project ScienceLabAI.xcodeproj -scheme ScienceLabAI -configur
 for plist in "$tmp"/Build/Products/{Debug-iphonesimulator,Release-iphoneos}/ScienceLabAI.app/Info.plist; do
     app="$(dirname "$plist")"
     test -x "$app/ScienceLabAI"
-    test -s "$app/Resources/Bridge.js"
-    test -s "$app/Resources/Knowledge/library.json"
-    test -s "$app/Resources/Simulations/ohms-law/index.html"
+    test -s "$app/LabContent/Bridge.js"
+    test -s "$app/LabContent/Knowledge/library.json"
+    test -s "$app/LabContent/Simulations/ohms-law/index.html"
     test "$(/usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$plist")" = "16.0"
 done

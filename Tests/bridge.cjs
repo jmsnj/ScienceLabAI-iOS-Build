@@ -3,12 +3,12 @@ const fs = require('node:fs'), assert = require('node:assert/strict'), crypto = 
 (async()=>{
   const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || undefined});
   try {
-    const items = fs.readdirSync('Resources/Manifests').map(f=>JSON.parse(fs.readFileSync('Resources/Manifests/'+f)));
+    const items = fs.readdirSync('LabContent/Manifests').map(f=>JSON.parse(fs.readFileSync('LabContent/Manifests/'+f)));
     const queue = items.filter(x=>x.bundled || (process.argv[2] && x.offline));
     async function run() {
       while (queue.length) {
         const lab = queue.shift();
-        const file = lab.bundled ? 'Resources/Simulations/'+lab.id+'/index.html' : process.argv[2]+'/'+lab.id+'.html';
+        const file = lab.bundled ? 'LabContent/Simulations/'+lab.id+'/index.html' : process.argv[2]+'/'+lab.id+'.html';
         const data = fs.readFileSync(file);
         assert.equal(crypto.createHash('sha256').update(data).digest('hex'),lab.sha256);
         const p = await browser.newPage({offline:true,viewport:{width:900,height:600}});
@@ -16,7 +16,7 @@ const fs = require('node:fs'), assert = require('node:assert/strict'), crypto = 
         p.on('pageerror',e=>errors.push(e.message));
         await p.route('**/*', r=>r.request().url()==='http://localhost/simulation' ?
           r.fulfill({body:data,contentType:'text/html'}) : r.abort());
-        await p.addInitScript({path:'Resources/Bridge.js'});
+        await p.addInitScript({path:'LabContent/Bridge.js'});
         await p.goto('http://localhost/simulation');
         await p.waitForFunction(()=>document.querySelectorAll('svg,canvas').length>=2,null,{timeout:30000});
         await p.waitForTimeout(1200);

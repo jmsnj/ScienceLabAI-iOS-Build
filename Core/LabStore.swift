@@ -10,7 +10,7 @@ final class LabStore: ObservableObject {
     @Published var notice: String?
     @Published var settings = Settings.saved()
     private(set) var db: Database?
-    static var resources: URL { Bundle.main.bundleURL.appendingPathComponent("Resources") }
+    static var resources: URL { Bundle.main.bundleURL.appendingPathComponent("LabContent") }
     private let root = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
 
     init() {

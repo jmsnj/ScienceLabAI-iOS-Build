@@ -7,7 +7,7 @@ on:
       runner:
         description: macOS runner
         type: choice
-        default: macos-26
+        default: macos-15-intel
         options:
           - macos-26
           - macos-15
@@ -43,6 +43,16 @@ jobs:
           ditto "$products/Release-iphoneos/ScienceLabAI.app" "$RUNNER_TEMP/stage/Payload/ScienceLabAI.app"
           ditto -c -k --keepParent "$RUNNER_TEMP/stage/Payload" dist/ScienceLabAI-unsigned.ipa
           ditto -c -k --keepParent "$products/Debug-iphonesimulator/ScienceLabAI.app" dist/ScienceLabAI-simulator.zip
+          mkdir -p "$RUNNER_TEMP/ipa-check"
+          unzip -q dist/ScienceLabAI-unsigned.ipa -d "$RUNNER_TEMP/ipa-check"
+          app="$RUNNER_TEMP/ipa-check/Payload/ScienceLabAI.app"
+          if ! xcrun swift Scripts/check-bundle.swift "$app" > "$RUNNER_TEMP/bundle-check.log" 2>&1; then
+            head -n 10 "$RUNNER_TEMP/bundle-check.log"
+            echo "::error::$(head -n 1 "$RUNNER_TEMP/bundle-check.log")"
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/bundle-check.log"
+          xcrun lipo "$app/ScienceLabAI" -verify_arch arm64
           cd dist
           unzip -tq ScienceLabAI-unsigned.ipa
           unzip -tq ScienceLabAI-simulator.zip

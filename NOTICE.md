@@ -21,4 +21,4 @@ Copyright 2002–2026 Regents of the University of Colorado. The PhET name and l
 
 ## 科学参考
 
-OpenStax, Rice University · Chemistry 2e, University Physics Volumes 1–3. Resources/Knowledge/library.json 中的中文概述由本项目编写，原始章节链接列于每条记录。请参见对应教材的署名和许可说明。
+OpenStax, Rice University · Chemistry 2e, University Physics Volumes 1–3. LabContent/Knowledge/library.json 中的中文概述由本项目编写，原始章节链接列于每条记录。请参见对应教材的署名和许可说明。
