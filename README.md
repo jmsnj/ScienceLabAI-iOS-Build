@@ -6,7 +6,7 @@
 
 [查看构建与下载产物](https://github.com/jmsnj/ScienceLabAI-iOS-Build/actions/workflows/ios.yml)
 
-推送到 main 自动运行。仓库维护者也可以选择 Run workflow 手动构建。工作流在 macOS 上执行核心测试、检查配置，并用 Xcode 构建模拟器 Debug 和真机 Release。工作流会核对两个成品的最低系统版本与内置资源。
+推送到 main 时自动在 macOS 15 Intel 上构建。仓库维护者可选择 Run workflow 手动指定 macOS 26、macOS 15 或 macOS 15 Intel。每个运行器单独排队。工作流在 macOS 上执行核心测试、检查配置，并用 Xcode 构建模拟器 Debug 和真机 Release。工作流会核对两个成品的最低系统版本与内置资源。
 
 登录 GitHub，打开成功的运行记录，下载 Artifacts 下的 ScienceLabAI-iOS16 压缩包。产物保留 30 天，包含以下文件。
 

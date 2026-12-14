@@ -11,18 +11,19 @@ on:
         options:
           - macos-26
           - macos-15
+          - macos-15-intel
 
 permissions:
   contents: read
 
 concurrency:
-  group: ios-${{ github.ref }}
+  group: ios-${{ github.ref }}-${{ inputs.runner || 'macos-15-intel' }}
   cancel-in-progress: true
 
 jobs:
   ios:
     name: iOS 16.0 · Simulator and device
-    runs-on: ${{ inputs.runner || 'macos-26' }}
+    runs-on: ${{ inputs.runner || 'macos-15-intel' }}
     timeout-minutes: 25
     steps:
       - name: Check out source
