@@ -5,7 +5,8 @@ private final class WeakHandler: NSObject, WKScriptMessageHandler {
     weak var target: Runtime?
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
         guard message.frameInfo.isMainFrame, let text = message.body as? String else { return }
-        target?.record(text)
+        if message.name == "studioSave" { target?.saveStudio(text) }
+        else { target?.record(text) }
     }
 }
 
@@ -15,6 +16,12 @@ final class Runtime: NSObject, ObservableObject, WKNavigationDelegate {
     @Published var loading = true
     @Published var problem: String?
     private var entry: URL?
+    private var mode: String?
+    private var studioFile: URL?
+    private var trustedStudio: Bool {
+        guard mode != nil, let entry, entry.isFileURL, let url = web.url, url.isFileURL else { return false }
+        return entry.standardizedFileURL.path == url.standardizedFileURL.path
+    }
     private var adapter = "visual"
     private var observer: ((String) -> Void)?
     private var lastAction = Date.distantPast
@@ -42,6 +49,15 @@ final class Runtime: NSObject, ObservableObject, WKNavigationDelegate {
         adapter = lab.adapter
         do {
             let url = try store.entry(lab)
+            if let kind = lab.studioMode {
+                mode = kind
+                studioFile = store.studioFile(kind)
+                let handler = WeakHandler()
+                handler.target = self
+                let controller = web.configuration.userContentController
+                controller.removeScriptMessageHandler(forName: "studioSave")
+                controller.add(handler, name: "studioSave")
+            }
             entry = url
             observer = { [weak store] action in
                 store?.edit(lab) { b in
@@ -62,7 +78,37 @@ final class Runtime: NSObject, ObservableObject, WKNavigationDelegate {
         lastAction = Date()
         observer?(String(label.prefix(100)))
     }
+    func saveStudio(_ text: String) {
+        guard trustedStudio, let mode, let url = studioFile, text.utf8.count <= 960_000,
+              let payload = try? JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String:Any],
+              let config = payload["config"] as? [String:Any], config["kind"] as? String == mode,
+              let shelf = payload["shelf"] as? [[String:Any]], shelf.count <= 12,
+              shelf.allSatisfy({ $0["kind"] as? String == mode }) else { return }
+        do { try Data(text.utf8).write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]) }
+        catch { fail(error) }
+    }
+
+    enum Command: String { case launch, preview, exportData, receive, readState }
+    @discardableResult
+    func studio(_ action: Command, _ parameters: [Any] = []) async throws -> String {
+        guard trustedStudio, problem == nil, !loading || action == .launch else { throw LabError("工作台尚未就绪") }
+        let script = """
+        try {
+            const result = await window.studio[command](...args);
+            return {value: String(result)};
+        } catch (error) { return {error: String(error.message)}; }
+        """
+        let response = try await web.callAsyncJavaScript(script, arguments: ["command": action.rawValue, "args": parameters],
+                                                       in: nil, in: .page) as? [String:String]
+        guard let value = response?["value"] else { throw LabError(response?["error"] ?? "工作台没有响应") }
+        return value
+    }
+
     func state() async -> String? {
+        if mode != nil {
+            guard let state = try? await studio(.readState), state.utf8.count <= 18_000 else { return nil }
+            return state
+        }
         guard !loading, problem == nil,
               let text = try? await web.callAsyncJavaScript("return window.labRead?.(kind)",
                                   arguments: ["kind": adapter], in: nil, in: .page) as? String,
@@ -81,7 +127,16 @@ final class Runtime: NSObject, ObservableObject, WKNavigationDelegate {
         return data
     }
     private func fail(_ error: Error) { loading = false; problem = error.localizedDescription }
-    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { loading = false }
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        guard let mode, let studioFile else { loading = false; return }
+        Task {
+            do {
+                let saved = FileManager.default.fileExists(atPath: studioFile.path) ? try String(contentsOf: studioFile, encoding: .utf8) : ""
+                try await studio(.launch, [mode, saved])
+                loading = false
+            } catch { fail(error) }
+        }
+    }
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) { fail(error) }
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { fail(error) }
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {

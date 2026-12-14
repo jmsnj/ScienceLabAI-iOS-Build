@@ -22,3 +22,9 @@ Copyright 2002–2026 Regents of the University of Colorado. The PhET name and l
 ## 科学参考
 
 OpenStax, Rice University · Chemistry 2e, University Physics Volumes 1–3. LabContent/Knowledge/library.json 中的中文概述由本项目编写，原始章节链接列于每条记录。请参见对应教材的署名和许可说明。
+
+## PHREEQC / IPhreeqc
+
+自由化学实验室使用 D. L. Parkhurst、C. A. J. Appelo 等人开发的 [USGS PHREEQC 3](https://www.usgs.gov/software/phreeqc-version-3)，参考 [USGS Techniques and Methods 6–A43](https://doi.org/10.3133/tm6A43)。项目与 USGS 无隶属关系。
+
+WebAssembly 及数据库来自 [phreeqc_yldev 0.1.2](https://www.npmjs.com/package/phreeqc_yldev/v/0.1.2)。ScienceLab AI 于 2026-12-14 调整 JavaScript 加载器并嵌入原始模块与数据库以支持离线 WebKit，未修改数值代码或热力学数据。[MIT 许可](LabContent/Studio/Vendor/LICENSE.txt) 和 [USGS 声明及原版来源](LabContent/Studio/Vendor/NOTICE.txt) 随包分发。完整模拟假设见 [工作台文档](STUDIO.md)。

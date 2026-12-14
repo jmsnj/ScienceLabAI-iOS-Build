@@ -1,0 +1,19 @@
+{
+  "id": "studio-model",
+  "name": "自定义模型",
+  "category": "力学",
+  "summary": "输入公式、设置参数范围，用曲线探索变量关系，保存或交换实验插件。",
+  "limits": "单输出标量模型，角度使用弧度。对一个输入做 201 点扫描，使用者须自行核对公式、量纲和有效区间。",
+  "tag": "参数扫描",
+  "provider": "ScienceLab AI",
+  "version": "3.0.0",
+  "license": "内置模型",
+  "locale": "zh_CN",
+  "adapter": "studio",
+  "url": "https://openstax.org/books/university-physics-volume-1/pages/1-4-dimensional-analysis",
+  "source": "https://openstax.org/books/university-physics-volume-1/pages/1-4-dimensional-analysis",
+  "bundled": true,
+  "offline": true,
+  "order": -3,
+  "sha256": "4b7a175cfeec4f169f630173267607698c69842937b001749c2684a904a47c6e"
+}

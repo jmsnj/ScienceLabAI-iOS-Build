@@ -10,6 +10,11 @@ struct Experiment: Codable, Identifiable, Hashable {
     let sha256: String?
     let bundled, offline: Bool
     let order: Int
+    static let modes = ["chemistry", "model", "molecule", "argon"]
+    var studioMode: String? {
+        guard adapter == "studio", bundled, offline else { return nil }
+        return Self.modes.first { id == "studio-" + $0 }
+    }
     var attribution: String {
         provider == "PhET" ? "Simulation by PhET Interactive Simulations, University of Colorado Boulder · \(license)" : "\(provider) · \(license)"
     }
@@ -105,6 +110,16 @@ enum Science {
     }
 
     static func capture(for id: String, state: String) -> [Sample] {
+        if id.hasPrefix("studio-") {
+            struct Reading: Decodable { let quantity, unit: String; let value: Double }
+            struct State: Decodable { let source, mode, name: String; let measurements: [Reading] }
+            guard let s = try? JSONDecoder().decode(State.self, from: Data(state.utf8)),
+                  s.source == "ScienceLab", Experiment.modes.contains(s.mode), id == "studio-" + s.mode,
+                  s.measurements.count <= 10, s.name.count <= 48,
+                  s.measurements.allSatisfy({ $0.value.isFinite && !$0.quantity.isEmpty && $0.quantity.count <= 48 && $0.unit.count <= 16 })
+            else { return [] }
+            return s.measurements.map { Sample(quantity: $0.quantity, value: $0.value, unit: $0.unit, note: "仿真 · " + s.name) }
+        }
         if let (u,r) = ohmValues(for: id, state: state) {
             return [Sample(quantity: "电压", value: u, unit: "V", note: "PhET 公开控件"),
                     Sample(quantity: "电阻", value: r, unit: "Ω", note: "PhET 公开控件"),

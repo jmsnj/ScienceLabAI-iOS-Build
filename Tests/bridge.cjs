@@ -4,7 +4,7 @@ const fs = require('node:fs'), assert = require('node:assert/strict'), crypto = 
   const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || undefined});
   try {
     const items = fs.readdirSync('LabContent/Manifests').map(f=>JSON.parse(fs.readFileSync('LabContent/Manifests/'+f)));
-    const queue = items.filter(x=>x.bundled || (process.argv[2] && x.offline));
+    const queue = items.filter(x=>x.provider==='PhET' && (x.bundled || (process.argv[2] && x.offline)));
     async function run() {
       while (queue.length) {
         const lab = queue.shift();

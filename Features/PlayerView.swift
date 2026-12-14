@@ -1,4 +1,16 @@
 import SwiftUI
+import UniformTypeIdentifiers
+
+private struct PluginDocument: FileDocument {
+    static var readableContentTypes: [UTType] { [.json] }
+    let data: Data
+    init(text: String) { data = Data(text.utf8) }
+    init(configuration: ReadConfiguration) throws {
+        guard let bytes = configuration.file.regularFileContents else { throw LabError("无法读取实验文件") }
+        data = bytes
+    }
+    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper { FileWrapper(regularFileWithContents: data) }
+}
 
 struct PlayerView: View {
     let lab: Experiment
@@ -9,6 +21,11 @@ struct PlayerView: View {
     @State private var panel = false
     @State private var notebook = false
     @State private var info = false
+    @State private var importing = false
+    @State private var exporting = false
+    @State private var document: PluginDocument?
+    @State private var filename = ""
+    @State private var errorText = ""
     private var wide: Bool { UIDevice.current.userInterfaceIdiom == .pad && size == .regular }
 
     var body: some View {
@@ -41,10 +58,29 @@ struct PlayerView: View {
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle(lab.name).navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .navigationBarTrailing) {
+            ToolbarItemGroup(placement: .navigationBarTrailing) {
+                if let mode = lab.studioMode { tools(mode) }
                 Button { notebook = true } label: { Label("实验记录", systemImage: "book.closed") }
             }
         }
+        .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
+            transfer {
+                let url = try result.get()
+                let access = url.startAccessingSecurityScopedResource()
+                defer { if access { url.stopAccessingSecurityScopedResource() } }
+                let handle = try FileHandle(forReadingFrom: url)
+                defer { try? handle.close() }
+                guard let bytes = try handle.read(upToCount: 32_001), bytes.count <= 32_000,
+                      let text = String(data: bytes, encoding: .utf8) else { throw LabError("请使用 32 KB 以内的 UTF-8 JSON 文件") }
+                try await runtime.studio(.preview, [text])
+            }
+        }
+        .fileExporter(isPresented: $exporting, document: document, contentType: .json, defaultFilename: filename) { result in
+            if case let .failure(error) = result { errorText = error.localizedDescription }
+        }
+        .alert("实验工作台", isPresented: Binding(get: { !errorText.isEmpty }, set: { _ in errorText = "" })) {
+            Button("好") {}
+        } message: { Text(errorText) }
         .onAppear { runtime.open(lab, store: store) }
         .onDisappear { if !notebook && !panel { chat.cancel() } }
         .onChange(of: wide) { if $0 { panel = false } }
@@ -56,13 +92,44 @@ struct PlayerView: View {
             Button("好") {}
         } message: { Text("\(lab.summary)\n\n\(lab.limits)\n\n\(lab.attribution) · \(store.version(lab))") }
     }
-    private var assistant: some View { ChatPanel(lab: lab, runtime: runtime, chat: chat) }
+    private func transfer(_ action: @escaping @MainActor () async throws -> Void) {
+        Task { do { try await action() } catch { errorText = error.localizedDescription } }
+    }
+
+    private func exportPlugin(snapshot: Bool) {
+        transfer {
+            document = PluginDocument(text: try await runtime.studio(.exportData, [snapshot]))
+            filename = snapshot ? "argon-snapshot" : lab.id
+            exporting = true
+        }
+    }
+
+    private func tools(_ mode: String) -> some View {
+        Menu {
+            Button("AI 设计实验") {
+                chat.design = true
+                if !wide { panel = true }
+            }.disabled(chat.busy)
+            if mode != "molecule" {
+                Button("引入其他实验的读数") {
+                    transfer { try await runtime.studio(.receive, [store.exchange(excluding: lab)]) }
+                }
+            }
+            Button("导入实验插件") { importing = true }
+            Button("导出实验插件") { exportPlugin(snapshot: false) }
+            if mode == "argon" { Button("导出三维快照") { exportPlugin(snapshot: true) } }
+        } label: { Label("工作台工具", systemImage: "wrench.and.screwdriver") }
+        .disabled(runtime.loading || runtime.problem != nil)
+    }
+
+    private var assistant: some View { ChatPanel(lab: lab, runtime: runtime, chat: chat, panel: $panel) }
 }
 
 extension Envelope: Identifiable { var id: String { profile.id.uuidString + question } }
 
 @MainActor
 final class Assistant: ObservableObject {
+    @Published var design = false
     @Published var input = ""
     @Published var preview: Envelope?
     @Published var busy = false
@@ -92,7 +159,8 @@ final class Assistant: ObservableObject {
                 let context = try Envelope.context(lab: lab, version: store.version(lab), book: store.book(lab),
                                                    state: state, profile: p, references: refs)
                 try Task.checkCancellation()
-                preview = Envelope(question: question, context: context, photo: image, profile: p)
+                preview = Envelope(question: question, context: context, photo: image, profile: p,
+                                   draft: design ? lab.studioMode.flatMap(Envelope.blueprint) : nil)
             } catch { if !Task.isCancelled { status = error.localizedDescription } }
         }
     }
@@ -114,6 +182,7 @@ final class Assistant: ObservableObject {
                     $0.messages.append(Message(mine: false,text: reply))
                 }
                 input = ""
+                design = false
             } catch { if !Task.isCancelled { status = error.localizedDescription } }
         }
     }
@@ -123,6 +192,8 @@ struct ChatPanel: View {
     let lab: Experiment
     @ObservedObject var runtime: Runtime
     @ObservedObject var chat: Assistant
+    @Binding var panel: Bool
+    @State private var invalid = ""
     @EnvironmentObject private var store: LabStore
     @State private var settings = false
     @State private var state: String?
@@ -159,6 +230,16 @@ struct ChatPanel: View {
                             VStack(alignment: .leading, spacing: 5) {
                                 Text(message.mine ? "我" : "AI 解答 · 请核实").font(.caption.bold()).foregroundColor(.secondary)
                                 Text(verbatim: message.text).textSelection(.enabled)
+                                if !message.mine && lab.studioMode != nil {
+                                    Button("验证并预览实验草案") {
+                                        Task {
+                                            do {
+                                                try await runtime.studio(.preview, [message.text])
+                                                panel = false
+                                            } catch { invalid = error.localizedDescription }
+                                        }
+                                    }.font(.footnote).disabled(runtime.loading || chat.busy)
+                                }
                             }.padding(10).frame(maxWidth: .infinity,alignment: .leading)
                                 .background(message.mine ? Color.teal.opacity(0.13) : Color.secondary.opacity(0.1), in: RoundedRectangle(cornerRadius: 12))
                         }
@@ -171,8 +252,11 @@ struct ChatPanel: View {
                 .onChange(of: store.book(lab).messages.count) { _ in scroll.scrollTo("bottom") }
                 .onChange(of: chat.partial) { _ in scroll.scrollTo("bottom") }
             }
+            if lab.studioMode != nil {
+                Toggle("AI 设计实验 · 仅生成草案", isOn: $chat.design).font(.caption.bold()).disabled(chat.busy)
+            }
             HStack {
-                TextField("询问当前实验…", text: $chat.input, axis: .vertical).lineLimit(1...4)
+                TextField(chat.design ? "描述要构建的实验和变量…" : "询问当前实验…", text: $chat.input, axis: .vertical).lineLimit(1...4)
                     .textFieldStyle(.roundedBorder).disabled(chat.busy)
                 if chat.busy {
                     Button("停止") { chat.cancel() }
@@ -190,6 +274,9 @@ struct ChatPanel: View {
         .confirmationDialog("删除本实验的所有对话？", isPresented: $clear, titleVisibility: .visible) {
             Button("删除", role: .destructive) { chat.cancel(); store.edit(lab) { $0.messages = [] } }
         }
+        .alert("无法预览草案", isPresented: Binding(get: { !invalid.isEmpty }, set: { _ in invalid = "" })) {
+            Button("好") {}
+        } message: { Text(invalid) }
         .sheet(isPresented: $settings) { SettingsView() }
         .sheet(item: $chat.preview) { e in
             NavigationStack {
@@ -204,6 +291,7 @@ struct ChatPanel: View {
                         Section("实验截图") { Image(uiImage: image).resizable().scaledToFit() }
                     }
                     Section("实验上下文") { Text(verbatim: e.context).font(.caption.monospaced()).textSelection(.enabled) }
+                    if e.draft != nil { Text("本次将请求生成 JSON 实验草案，载入前还需在本机确认。") }
                     DisclosureGroup("系统提示") { Text(verbatim: e.instruction).font(.caption) }
                 }.navigationTitle("确认本次请求").navigationBarTitleDisplayMode(.inline)
                     .toolbar {

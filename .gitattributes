@@ -1,1 +1,3 @@
 LabContent/Simulations/** -text -diff
+
+LabContent/Studio/Vendor/engine.js -text -diff

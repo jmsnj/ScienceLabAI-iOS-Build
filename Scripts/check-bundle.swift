@@ -1,4 +1,5 @@
 import Foundation
+import CryptoKit
 
 // Use the same bundle discovery API as a consumer instead of opening Info.plist directly.
 let url = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true).standardizedFileURL
@@ -28,7 +29,14 @@ for key in ["CFBundleIcons", "CFBundleIcons~ipad"] {
 }
 let content = url.appendingPathComponent("LabContent", isDirectory: true)
 let manifests = try fm.contentsOfDirectory(atPath: content.appendingPathComponent("Manifests").path)
-guard manifests.filter({ $0.hasSuffix(".json") }).count == 20,
+guard manifests.filter({ $0.hasSuffix(".json") }).count == 24, version == "3.0.0",
       fm.fileExists(atPath: content.appendingPathComponent("Bridge.js").path)
 else { fatalError("Missing lab content") }
+let studio = content.appendingPathComponent("Studio")
+let hashes = try JSONDecoder().decode([String:String].self, from: Data(contentsOf: studio.appendingPathComponent("hashes.json")))
+guard hashes["Vendor/engine.js"] != nil, hashes["index.html"] != nil else { fatalError("Missing Studio resources") }
+for (name, digest) in hashes {
+    let data = try Data(contentsOf: studio.appendingPathComponent(name))
+    guard SHA256.hash(data: data).map({ String(format: "%02x", $0) }).joined() == digest else { fatalError("Bad digest for \(name)") }
+}
 print("PASS · \(identifier) \(version) · \(executable.lastPathComponent) · iOS 16.0 · iPhone + iPad")

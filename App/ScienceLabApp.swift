@@ -13,6 +13,9 @@ struct ScienceLabApp: App {
 
 extension Experiment {
     var symbol: String {
+        if let mode = studioMode {
+            return ["chemistry":"testtube.2","model":"function","molecule":"atom","argon":"cube.transparent"][mode] ?? "atom"
+        }
         switch category {
         case "化学": return "flask.fill"
         case "电学": return "bolt.fill"
@@ -42,7 +45,7 @@ struct LibraryView: View {
     @State private var importItem: Experiment?
     @State private var importing = false
     @State private var path = [Experiment]()
-    private let options = ["全部","已离线","收藏","最近","化学","电学","力学","光学","热学","波动"]
+    private let options = ["全部","工作台","已离线","收藏","最近","化学","电学","力学","光学","热学","波动"]
 
     private var filtered: [Experiment] {
         var list = store.catalog.filter { lab in
@@ -50,6 +53,7 @@ struct LibraryView: View {
             if !match { return false }
             switch filter {
             case "全部": return true
+            case "工作台": return lab.studioMode != nil
             case "已离线": return lab.offline && store.ready(lab)
             case "收藏": return store.book(lab).favorite
             case "最近": return store.book(lab).opened != nil
@@ -169,9 +173,9 @@ struct LibraryView: View {
 
     private func resourceMenu(_ lab: Experiment) -> some View {
         Menu {
-            Link("原始来源", destination: lab.source)
+            Link(lab.studioMode == nil ? "原始来源" : "参考资料", destination: lab.source)
             Button("关于模型与许可") { store.notice = "\(lab.attribution)\n\(lab.limits)\n\(lab.sha256 ?? "在线内容由原站更新")" }
-            if lab.offline {
+            if lab.offline && lab.studioMode == nil {
                 Button("检查上游版本") { Task { await store.check(lab) } }
                 if !lab.bundled {
                     ForEach(store.releases(lab), id: \.version) { release in

@@ -89,5 +89,33 @@
     "text": "在惯性系中，恒定质量物体的加速度等于合外力除以质量，方向与合力一致。",
     "title": "OpenStax · University Physics Volume 1 §5.3",
     "link": "https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law"
+  },
+  {
+    "tag": "水溶液平衡",
+    "keywords": "PHREEQC 活度 反应 中和 离子 沉淀",
+    "text": "PHREEQC 使用热力学数据库求物种分布和平衡。平衡结果不表示沉淀或溶解达到该状态所需的时间。",
+    "title": "USGS · Parkhurst & Appelo, PHREEQC 3",
+    "link": "https://doi.org/10.3133/tm6A43"
+  },
+  {
+    "tag": "参数扫描",
+    "keywords": "自定义 模型 公式 量纲 扫描",
+    "text": "代入公式前须统一单位。加减项量纲应一致，三角和指数函数的自变量应无量纲。",
+    "title": "OpenStax · University Physics 1 §1.4",
+    "link": "https://openstax.org/books/university-physics-volume-1/pages/1-4-dimensional-analysis"
+  },
+  {
+    "tag": "分子几何",
+    "keywords": "分子 三维 键角 晶格",
+    "text": "分子形状取决于中心原子周围的电子区域。水分子为折线形，键角约为 104.5°。",
+    "title": "OpenStax · Chemistry 2e §7.6",
+    "link": "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity"
+  },
+  {
+    "tag": "分子动力学",
+    "keywords": "氩原子 势能 粒子 周期边界 力",
+    "text": "Lennard-Jones 12–6 势用短程排斥和较长程吸引近似原子间作用。截断和平移方式会影响能量，应一并报告。",
+    "title": "LAMMPS · Lennard-Jones potential",
+    "link": "https://docs.lammps.org/pair_lj.html"
   }
 ]

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'wasm-unsafe-eval'; style-src 'self' file: 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ScienceLab · 实验工作台</title>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header><div><span id="kicker">SCIENCELAB</span><h1 id="title">准备实验台</h1></div>
+<button id="library" hidden>我的插件</button></header>
+<main id="main"><section>正在加载离线实验…</section></main>
+<div id="toast" role="status" hidden></div>
+<dialog id="modal"><div class="row"><strong id="heading">插件</strong><button id="close">关闭</button></div><div id="dialogBody"></div></dialog>
+<script src="models.js"></script>
+<script src="chemistry.js"></script>
+<script src="micro.js"></script>
+<script src="studio.js"></script>
+</body></html>

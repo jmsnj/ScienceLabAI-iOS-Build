@@ -16,11 +16,21 @@ for xml in project.rglob("*.xcscheme"):
 plistlib.loads(Path("App/Info.plist").read_bytes())
 refs = json.loads(Path("LabContent/Knowledge/library.json").read_text())
 items = [json.loads(p.read_text()) for p in Path("LabContent/Manifests").glob("*.json")]
-assert len(items)==len({i["id"] for i in items})==20
+assert len(items)==len({i["id"] for i in items})==24
 assert all(i["tag"] in {r["tag"] for r in refs} for i in items)
-assert len([i for i in items if i["bundled"]])==3
+assert len([i for i in items if i["bundled"]])==7
+assert pbx.count('MARKETING_VERSION = "3.0.0";') == 2
+studio = Path('LabContent/Studio')
+digests = json.loads((studio/'hashes.json').read_text())
+assert set(digests) == {p.relative_to(studio).as_posix() for p in studio.rglob('*') if p.is_file() and p.name!='hashes.json' and not p.name.startswith('.')}
+for name, digest in digests.items():
+    assert hashlib.sha256((studio/name).read_bytes()).hexdigest()==digest,name
+assert {i["id"] for i in items if i["adapter"]=="studio"} == {"studio-"+s for s in ("chemistry","model","molecule","argon")}
 def check(item):
     assert item["url"].startswith("https://")
+    if item["adapter"]=="studio":
+        assert item["bundled"] and item["offline"] and item["sha256"]==digests["index.html"] and item["version"]=="3.0.0"
+        return
     if item["bundled"]:
         path=Path("LabContent/Simulations")/item["id"]/"index.html"
         assert hashlib.sha256(path.read_bytes()).hexdigest()==item["sha256"]

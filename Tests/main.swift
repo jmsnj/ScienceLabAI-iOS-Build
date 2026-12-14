@@ -8,12 +8,12 @@ let refs: [Reference] = try load("LabContent/Knowledge/library.json")
 let db = try Database(path: ":memory:", references: refs)
 let names = try FileManager.default.contentsOfDirectory(atPath: "LabContent/Manifests").filter { $0.hasSuffix(".json") }
 let catalog: [Experiment] = try names.map { try load("LabContent/Manifests/" + $0) }
-precondition(catalog.count == 20 && Set(catalog.map(\.id)).count == catalog.count)
-precondition(catalog.filter(\.bundled).count == 3)
+precondition(catalog.count == 24 && Set(catalog.map(\.id)).count == catalog.count)
+precondition(catalog.filter(\.bundled).count == 7)
 for lab in catalog {
     let hits = db.search("pH 和电阻", tag: lab.tag)
     precondition(hits.first?.tag == lab.tag)
-    if lab.offline { precondition(lab.sha256?.count == 64 && lab.previous?.sha256.count == 64) }
+    if lab.provider == "PhET" { precondition(lab.sha256?.count == 64 && lab.previous?.sha256.count == 64) }
 }
 let acid = catalog.first { $0.id == "acid-base-solutions" }!
 precondition(db.search("电流和电阻", tag: acid.tag).contains { $0.tag == "电阻" })
@@ -56,10 +56,24 @@ for unsafe in ["http://example.com/v1","https://name:pass@example.com","https://
     profile.base = unsafe
     precondition((try? profile.endpoint("models")) == nil)
 }
-print("PASS · 20 manifests, SQLite + FTS5, experiment isolation, CSV, reference calculations, tool allowlist, consent combinations, endpoint policy")
+print("PASS · 24 manifests, SQLite + FTS5, experiment isolation, CSV, reference calculations, tool allowlist, consent combinations, endpoint policy")
 let points = Science.capture(for:"ohms-law", state:state)
 precondition(points.count == 3 && points.last?.value == 0.009)
 precondition(Science.capture(for:"other", state:state).isEmpty)
 let pendulum = #"{"source":"myPhysicsLab","values":{"ANGLE":1.0,"ANGLE_VELOCITY":2.0,"TOTAL_ENERGY":4.505}}"#
 precondition(Science.capture(for:"myphysicslab", state:pendulum).count == 3)
-print("PASS · automatic measurement series")
+precondition(Set(catalog.compactMap(\.studioMode)) == Set(Experiment.modes))
+for mode in Experiment.modes {
+    let json = """
+    {"mode":"\(mode)","source":"ScienceLab","name":"示例","measurements":[{"quantity":"长度","unit":"Å","value":1.2}]}
+    """
+    precondition(Science.capture(for:"studio-"+mode, state:json).first?.value == 1.2)
+    precondition(Science.capture(for:"studio-"+mode, state:json.replacingOccurrences(of:"ScienceLab",with:"DOM")).isEmpty)
+    precondition(Science.capture(for:"studio-other", state:json).isEmpty)
+    let prompt = Envelope.blueprint(mode)!
+    let example = prompt.split(separator:"\n").first { $0.hasPrefix("{") }!
+    let draft = try JSONSerialization.jsonObject(with: Data(example.utf8)) as! [String:Any]
+    precondition(draft["kind"] as? String == mode)
+}
+precondition(Envelope.blueprint("pdom") == nil)
+print("PASS · automatic measurement series, studio isolation and AI draft formats")

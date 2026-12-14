@@ -35,6 +35,21 @@ final class LabStore: ObservableObject {
         } catch { notice = error.localizedDescription }
     }
 
+    func studioFile(_ mode: String) -> URL {
+        root.appendingPathComponent("studio-\(mode).json")
+    }
+
+    func exchange(excluding lab: Experiment) -> [[String:Any]] {
+        var items: [(Date, [String:Any])] = []
+        for other in catalog where other.id != lab.id {
+            for point in book(other).samples.suffix(20).reversed() where point.value.isFinite {
+                items.append((point.date, ["origin": other.name, "quantity": String(point.quantity.prefix(64)),
+                                           "unit": String(point.unit.prefix(24)), "value": point.value]))
+            }
+        }
+        return items.sorted { $0.0 > $1.0 }.map { $0.1 }
+    }
+
     func book(_ lab: Experiment) -> Notebook { books[lab.id] ?? Notebook() }
     func edit(_ lab: Experiment, _ body: (inout Notebook) -> Void) {
         var b = book(lab)
@@ -47,7 +62,7 @@ final class LabStore: ObservableObject {
     }
 
     func releases(_ lab: Experiment) -> [Release] {
-        guard let hash = lab.sha256 else { return [] }
+        guard lab.provider == "PhET", let hash = lab.sha256 else { return [] }
         return [Release(version: lab.version, sha256: hash, url: lab.url)] + [lab.previous].compactMap { $0 }
     }
     func version(_ lab: Experiment) -> String {
@@ -63,6 +78,16 @@ final class LabStore: ObservableObject {
         }
     }
     func entry(_ lab: Experiment) throws -> URL {
+        if lab.studioMode != nil, let hash = lab.sha256 {
+            let directory = Self.resources.appendingPathComponent("Studio")
+            let files = try JSONDecoder().decode([String:String].self, from: Data(contentsOf: directory.appendingPathComponent("hashes.json")))
+            guard files["index.html"] == hash else { throw LabError("工作台版本不匹配") }
+            for (name, digest) in files {
+                let path = directory.appendingPathComponent(name)
+                try Self.verify(Data(contentsOf: path), Release(version: lab.version, sha256: digest, url: path))
+            }
+            return directory.appendingPathComponent("index.html")
+        }
         if !lab.offline { return lab.url }
         guard let release = releases(lab).first(where: { $0.version == version(lab) }),
               let url = lab.bundled ? Self.resources.appendingPathComponent("Simulations/\(lab.id)/index.html") : files[lab.id]

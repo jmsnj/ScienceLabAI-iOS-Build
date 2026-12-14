@@ -1,0 +1,19 @@
+{
+  "id": "studio-molecule",
+  "name": "三维分子与晶格",
+  "category": "化学",
+  "summary": "旋转结构，选择原子测量距离和夹角，导入坐标或氩原子快照。",
+  "limits": "使用示例坐标和用户坐标，单位 Å。连接为示意，未进行量子化学优化。快照距离按当前坐标计算，不跨越周期边界。",
+  "tag": "分子几何",
+  "provider": "ScienceLab AI",
+  "version": "3.0.0",
+  "license": "内置模型",
+  "locale": "zh_CN",
+  "adapter": "studio",
+  "url": "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity",
+  "source": "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity",
+  "bundled": true,
+  "offline": true,
+  "order": -2,
+  "sha256": "4b7a175cfeec4f169f630173267607698c69842937b001749c2684a904a47c6e"
+}

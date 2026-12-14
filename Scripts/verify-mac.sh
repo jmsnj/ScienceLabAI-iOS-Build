@@ -5,6 +5,7 @@ tmp="${1:-$(mktemp -d)}"
 mkdir -p "$tmp"
 echo "Derived data: $tmp"
 python3 Scripts/validate.py
+node Tests/studio.cjs
 python3 Scripts/check_deployment.py -project ScienceLabAI.xcodeproj -scheme ScienceLabAI
 xcrun swiftc Core/Models.swift Core/Database.swift AI/Context.swift Tests/main.swift -lsqlite3 -o "$tmp/core-tests"
 "$tmp/core-tests"

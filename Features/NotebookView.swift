@@ -117,7 +117,7 @@ struct NotebookView: View {
             if type == .pdf {
                 let measurements = book.samples.map { "\($0.date.formatted())   \($0.quantity)   \($0.value) \($0.unit)   \($0.note)" }
                 let body: String = ["ScienceLab AI    /    实验报告",lab.name + " · " + store.version(lab), lab.summary,
-                            "实验笔记",notes,"测量记录（用户录入）",measurements.joined(separator: "\n"),
+                            "实验笔记",notes,"测量记录（含仿真与手动记录）",measurements.joined(separator: "\n"),
                             "数据统计",Science.statistics(book.samples).joined(separator: "\n"),
                             "模型限制",lab.limits,"来源",lab.attribution,lab.source.absoluteString].joined(separator: "\n\n")
                 data = ExportFile.pdf(body)

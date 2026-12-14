@@ -33,7 +33,14 @@ jobs:
       - name: Check Xcode and build both targets
         run: |
           xcodebuild -version
-          bash Scripts/verify-mac.sh "$RUNNER_TEMP/DerivedData"
+          if ! bash Scripts/verify-mac.sh "$RUNNER_TEMP/DerivedData" > "$RUNNER_TEMP/build.log" 2>&1; then
+            tail -n 90 "$RUNNER_TEMP/build.log"
+            grep -m 10 'error:' "$RUNNER_TEMP/build.log" | while IFS= read -r line; do
+              echo "::error::${line:0:700}"
+            done
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/build.log"
       - name: Package verified products
         shell: bash
         run: |
@@ -58,7 +65,7 @@ jobs:
           unzip -tq ScienceLabAI-simulator.zip
           shasum -a 256 ScienceLabAI-* > SHA256SUMS
           {
-            echo "### ScienceLab AI · iOS 16.0"
+            echo "### ScienceLab AI 3.0.0 · iOS 16.0"
             echo "Commit $GITHUB_SHA"
             echo "Device IPA requires signing. The simulator build is packaged separately."
             echo '~~~'

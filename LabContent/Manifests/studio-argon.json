@@ -1,0 +1,19 @@
+{
+  "id": "studio-argon",
+  "name": "氩原子动力学",
+  "category": "热学",
+  "summary": "改变初温与密度，逐步观察粒子运动、温度涨落和能量漂移。",
+  "limits": "27 个原子，定容、定能、周期边界。采用力平移的 Lennard-Jones 势和速度 Verlet 积分。小体系短轨迹不适合预测宏观相变。",
+  "tag": "分子动力学",
+  "provider": "ScienceLab AI",
+  "version": "3.0.0",
+  "license": "内置模型",
+  "locale": "zh_CN",
+  "adapter": "studio",
+  "url": "https://docs.lammps.org/pair_lj.html",
+  "source": "https://docs.lammps.org/pair_lj.html",
+  "bundled": true,
+  "offline": true,
+  "order": -1,
+  "sha256": "4b7a175cfeec4f169f630173267607698c69842937b001749c2684a904a47c6e"
+}

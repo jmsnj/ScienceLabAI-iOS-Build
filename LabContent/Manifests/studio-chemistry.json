@@ -1,0 +1,19 @@
+{
+  "id": "studio-chemistry",
+  "name": "自由化学实验室",
+  "category": "化学",
+  "summary": "使用多种器材配液、移取和控温，观察 pH、沉淀与热交换。",
+  "limits": "封闭水溶液平衡，限内置试剂和方解石、石膏两种固相。忽略气体逸出、反应速率和体积收缩。中和热仅估算无碳酸盐和硫酸盐的强酸强碱体系。",
+  "tag": "水溶液平衡",
+  "provider": "ScienceLab AI",
+  "version": "3.0.0",
+  "license": "USGS PHREEQC · MIT",
+  "locale": "zh_CN",
+  "adapter": "studio",
+  "url": "https://doi.org/10.3133/tm6A43",
+  "source": "https://doi.org/10.3133/tm6A43",
+  "bundled": true,
+  "offline": true,
+  "order": -4,
+  "sha256": "4b7a175cfeec4f169f630173267607698c69842937b001749c2684a904a47c6e"
+}
